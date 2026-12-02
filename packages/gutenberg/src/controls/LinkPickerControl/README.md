@@ -166,6 +166,10 @@ not trust attributes merely because the editor normalized them.
   default.
 - `normalizeLinkValue` trims the URL, deduplicates `rel`, keeps consumer tokens such as
   `ugc`/`sponsored`, synchronizes `nofollow`, and adds `noopener noreferrer` for `_blank`.
+- An open popover closes on Escape, when focus leaves it, and on a pointer press outside both
+  the anchor and the popover. The pointer check listens on the anchor's document and the
+  popover's document, so it also works when the anchor sits inside the iframed editor canvas
+  and `popoverFocusOnMount` is `false`.
 - Default unlink calls `onChange( {} )`; supplying `onRemove` transfers storage cleanup to
   the consumer. Both paths close the popover.
 - `getLinkAttributes` omits blank links and obvious executable protocols (`javascript:`,

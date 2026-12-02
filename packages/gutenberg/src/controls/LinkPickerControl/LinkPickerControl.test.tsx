@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LinkPickerControl } from './LinkPickerControl.js';
 import { getLinkAttributes, normalizeLinkValue } from './link-value.js';
@@ -189,5 +189,31 @@ describe( 'LinkPickerControl', () => {
 
 		expect( onChange ).toHaveBeenCalledWith( {} );
 		expect( screen.queryByTestId( 'popover' ) ).not.toBeInTheDocument();
+	} );
+	it( 'closes on a pointer press outside the anchor and the popover', () => {
+		const onOpenChange = jest.fn();
+
+		render(
+			<>
+				<button type="button">Outside</button>
+				<LinkPickerControl
+					defaultOpen
+					value={ { url: 'https://example.com' } }
+					onChange={ jest.fn() }
+					onOpenChange={ onOpenChange }
+					popoverFocusOnMount={ false }
+				>
+					{ ( { anchorRef } ) => <span ref={ anchorRef }>Anchor</span> }
+				</LinkPickerControl>
+			</>
+		);
+
+		fireEvent.pointerDown( screen.getByText( 'Anchor' ) );
+		fireEvent.pointerDown( screen.getByTestId( 'wordpress-link-control' ) );
+		expect( screen.getByTestId( 'popover' ) ).toBeInTheDocument();
+
+		fireEvent.pointerDown( screen.getByRole( 'button', { name: 'Outside' } ) );
+		expect( screen.queryByTestId( 'popover' ) ).not.toBeInTheDocument();
+		expect( onOpenChange ).toHaveBeenLastCalledWith( false );
 	} );
 } );

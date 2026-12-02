@@ -122,7 +122,7 @@ Serialize a static block:
   with a destination. Its active state reflects only an open picker, never the stored URL.
 - Clicking text that already has an `href` opens WordPress' link preview but passes
   `focusOnMount={ false }`, exactly like the native RichText link flow, so the popup does not
-  steal the caret.
+  steal the caret. Clicking anywhere outside the text and the popup closes it.
 - The picker receives the current RichText value as its native Text field. Changes made in
   that field update `text`; selecting an entity preserves existing text and fills empty text
   with the entity title.
